@@ -1,0 +1,21 @@
+{
+  "name": "playwright-api-sql-e2e-framework",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CI-ready Playwright framework for end-to-end UI, API, and SQL integration testing with Docker and GitHub Actions",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:stack": "node scripts/start-test-stack.js",
+    "pw:install": "playwright install --with-deps",
+    "db:up": "docker compose -f docker-compose.integration.yml up -d postgres",
+    "db:down": "docker compose -f docker-compose.integration.yml down -v"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.54.2"
+  }
+}
